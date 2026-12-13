@@ -1,0 +1,123 @@
+# Starship prompt - charaWC "sand" palette
+# Colors mirror ~/.config/charawc/palette.lua
+
+"$schema" = "https://starship.rs/config-schema.json"
+palette = "charawc"
+
+format = """
+[╭─](fg:accent_deep)\
+$directory\
+$git_branch$git_status$git_state\
+$fill\
+$cmd_duration$time\
+\n[╰─](fg:accent_deep) $status$character \
+$python$nodejs$bun$rust$golang$docker_context"""
+
+[palettes.charawc]
+canvas = "#000000"
+surface = "#0c0c0e"
+raised = "#141418"
+fg = "#efe7f2"
+muted = "#be97c6"
+accent = "#dfb7eb"
+accent_alt = "#cc8ec8"
+accent_deep = "#492753"
+vivid = "#b43ad9"
+border = "#2a2633"
+danger = "#c22887"
+success = "#bcefd5"
+warning = "#efdfbc"
+info = "#bcd5ef"
+petal = "#efbcd5"
+lavender = "#a27cc4"
+grape = "#695a94"
+
+# --- Prompt character -------------------------------------------------------
+[character]
+success_symbol = "[❯](bold fg:accent)"
+error_symbol = "[❯](bold fg:danger)"
+vimcmd_symbol = "[❮](bold fg:success)"
+vimcmd_replace_one_symbol = "[❮](bold fg:warning)"
+vimcmd_replace_symbol = "[❮](bold fg:warning)"
+vimcmd_visual_symbol = "[❮](bold fg:info)"
+
+# --- Directory --------------------------------------------------------------
+[directory]
+style = "bold fg:fg"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncate_to_repo = true
+repo_root_style = "fg:muted"
+
+# --- Git --------------------------------------------------------------------
+[git_branch]
+symbol = ""
+style = "fg:accent_alt"
+format = "[$symbol $branch ]($style)"
+
+[git_state]
+style = "fg:warning"
+format = "[$state( $progress_current/$progress_total)]($style) "
+
+[git_status]
+style = "fg:danger"
+format = "[$all_status$ahead_behind ]($style)"
+conflicted = "= ${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕ ⇡${ahead_count} ⇣${behind_count}"
+untracked = "?${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# --- Exit status ------------------------------------------------------------
+[status]
+disabled = false
+style = "fg:danger"
+symbol = "✘"
+format = "[$symbol$status ]($style)"
+
+# --- Timers -----------------------------------------------------------------
+[cmd_duration]
+min_time = 2000
+style = "fg:muted"
+format = "[ $duration ]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:muted"
+format = "[ $time ]($style)"
+
+# --- Languages --------------------------------------------------------------
+[python]
+symbol = ""
+style = "fg:info"
+format = "[ $symbol $version ]($style)"
+
+[nodejs]
+symbol = ""
+style = "fg:success"
+format = "[ $symbol $version ]($style)"
+
+[bun]
+symbol = ""
+style = "fg:petal"
+format = "[ $symbol $version ]($style)"
+
+[rust]
+symbol = ""
+style = "fg:warning"
+format = "[ $symbol $version ]($style)"
+
+[golang]
+symbol = "⋮"
+style = "fg:info"
+format = "[ $symbol $version ]($style)"
+
+[docker_context]
+symbol = ""
+style = "fg:lavender"
+format = "[ $symbol $context ]($style)"

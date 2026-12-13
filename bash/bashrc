@@ -1,0 +1,129 @@
+# ~/.bashrc - interactive bash configuration
+# Sections: shell basics | prompt & aliases | PATH | project env | integrations
+
+# --- Shell basics ----------------------------------------------------------
+# Default editor for everything that honours these variables
+export EDITOR=micro
+export VISUAL=micro
+export SUDO_EDITOR=micro      # sudo -e / sudoedit
+export SYSTEMD_EDITOR=micro   # systemctl edit
+
+# sudo wrappers reset the environment, so pass the editor explicitly
+# (visudo and sudoedit would otherwise fall back to vi)
+alias visudo='sudo env VISUAL=micro EDITOR=micro SUDO_EDITOR=micro visudo'
+alias sudoedit='sudo env VISUAL=micro EDITOR=micro SUDO_EDITOR=micro sudoedit'
+
+# Stop here for non-interactive shells (scripts, scp, cron, etc.)
+[[ $- != *i* ]] && return
+
+# --- Prompt & aliases ------------------------------------------------------
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+
+# Plain fallback prompt (starship overrides this below)
+PS1='[\u@\h \W]\$ '
+
+# --- PATH ------------------------------------------------------------------
+# User-local binaries
+export PATH="$PATH:$HOME/.local/bin"
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
+# Go
+export PATH="$PATH:$HOME/Projects/go/bin"
+
+# Android SDK
+export ANDROID_HOME="$HOME/Projects/android/Sdk"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
+
+# --- Project environments --------------------------------------------------
+# charaWC: local prefix for pkg-config (build) and the linker (runtime)
+export PKG_CONFIG_PATH="$HOME/Projects/charawc/prefix/lib/pkgconfig:$HOME/Projects/charawc/prefix/lib64/pkgconfig:$HOME/Projects/charawc/prefix/share/pkgconfig:$PKG_CONFIG_PATH"
+export LD_LIBRARY_PATH="$HOME/Projects/charawc/prefix/lib:$LD_LIBRARY_PATH"
+
+# Local LLM endpoint
+export LOCAL_ENDPOINT="http://localhost:11434/v1/"
+
+# --- Tool integrations -----------------------------------------------------
+# starship prompt
+command -v starship >/dev/null && eval "$(starship init bash)"
+
+# nvm (Node version manager)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+
+
+
+
+
+
+# >>> nicetui paths >>>
+export PATH="$HOME/.local/bin:$PATH"
+export PYTHONPATH="$HOME/.local/lib/nicetui/python${PYTHONPATH:+:$PYTHONPATH}"
+export NODE_PATH="$HOME/.local/lib/nicetui/node${NODE_PATH:+:$NODE_PATH}"
+# <<< nicetui paths <<<
+
+# >>> tui-wrappers >>>
+paru-old() { command paru "$@"; }
+paru()     { ~/.local/bin/paru-tui "$@"; }
+pacman-old() { command pacman "$@"; }
+pacman()     { ~/.local/bin/pacman-tui "$@"; }
+flatpak-old() { command flatpak "$@"; }
+flatpak()     { ~/.local/bin/flatpak-tui "$@"; }
+pip-old() { command pip "$@"; }
+pip()     { ~/.local/bin/pip-tui "$@"; }
+uv-old() { command uv "$@"; }
+uv()     { ~/.local/bin/uv-tui "$@"; }
+cargo-old() { command cargo "$@"; }
+cargo()     { ~/.local/bin/cargo-tui "$@"; }
+npm-old() { command npm "$@"; }
+npm()     { ~/.local/bin/npm-tui "$@"; }
+pnpm-old() { command pnpm "$@"; }
+pnpm()     { ~/.local/bin/pnpm-tui "$@"; }
+bun-old() { command bun "$@"; }
+bun()     { ~/.local/bin/bun-tui "$@"; }
+gh-old() { command gh "$@"; }
+gh()     { ~/.local/bin/gh-tui "$@"; }
+git-old() { command git "$@"; }
+git()     { ~/.local/bin/git-tui "$@"; }
+systemctl-old() { command systemctl "$@"; }
+systemctl()     { ~/.local/bin/systemctl-tui "$@"; }
+btrfs-old() { command btrfs "$@"; }
+btrfs()     { ~/.local/bin/btrfs-tui "$@"; }
+iwctl-old() { command iwctl "$@"; }
+iwctl()     { ~/.local/bin/iwctl-tui "$@"; }
+journalctl-old() { command journalctl "$@"; }
+journalctl()     { ~/.local/bin/journalctl-tui "$@"; }
+yt-dlp-old() { command yt-dlp "$@"; }
+yt-dlp()     { ~/.local/bin/yt-dlp-tui "$@"; }
+wget-old() { command wget "$@"; }
+wget()     { ~/.local/bin/wget-tui "$@"; }
+unzip-old() { command unzip "$@"; }
+unzip()     { ~/.local/bin/unzip-tui "$@"; }
+tar-old() { command tar "$@"; }
+tar()     { ~/.local/bin/tar-tui "$@"; }
+dd-old() { command dd "$@"; }
+dd()     { ~/.local/bin/dd-tui "$@"; }
+rm-old() { command rm "$@"; }
+rm()     { ~/.local/bin/rm-tui "$@"; }
+cp-old() { command cp "$@"; }
+cp()     { ~/.local/bin/cp-tui "$@"; }
+mv-old() { command mv "$@"; }
+mv()     { ~/.local/bin/mv-tui "$@"; }
+killall-old() { command killall "$@"; }
+killall()     { ~/.local/bin/killall-tui "$@"; }
+pkill-old() { command pkill "$@"; }
+pkill()     { ~/.local/bin/pkill-tui "$@"; }
+# <<< tui-wrappers <<<
+
+clear-old() { command clear "$@"; }
+clear()     { printf '\033[2J\033[3J\033[1;1H'; }
+alias icat='kitten icat'

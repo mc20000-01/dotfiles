@@ -1,0 +1,22 @@
+# nano syntax highlighting for BoxedLANG (.bx)
+syntax "boxedlang" "\.bx$"
+
+# comments
+color brightblack "//.*"
+
+# command keywords (word boundaries)
+color brightcyan "^[ \t]*(box|b|say|s|ask|a|math|m|test|t|if|i|jump|j|jumpif|ji|del|d|premark|mark|mk|end|e|clear|cls|umload|bxe)\b"
+color yellow "\b(box|say|ask|math|test|if|jump|jumpif|del|premark|mark|end|clear|umload|bxe)\b"
+
+# mark flags
+color brightmagenta "(\||m)\b"
+color brightred "(premark|mark|mk)\s+[^| ]+"
+
+# variables  ($name, $$name, $name-vars with - ? #)
+color brightgreen "\$\$?[A-Za-z0-9_\-?#]+"
+
+# numbers
+color brightblue "[0-9]+"
+
+# string-ish quoted text
+color brightwhite "\"[^\"]*\""

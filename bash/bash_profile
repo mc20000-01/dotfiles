@@ -1,0 +1,15 @@
+# ~/.bash_profile - login shell configuration
+
+# Pull in interactive settings (PATH, aliases, prompt, tool integrations)
+[ -f ~/.bashrc ] && . ~/.bashrc
+
+# --- Bun -------------------------------------------------------------------
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# --- Session autostart -----------------------------------------------------
+# Start charaWC on tty1 after login (only when no display server is running)
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+    export WLD_DRM_DUMB=1
+    "$HOME/Projects/charawc/run.sh"
+fi
